@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Out of the Box Container Design System - Orange Industrial Theme */
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Orange Theme (Light Mode) */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    --primary: 20 90% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 20 100% 60%;
+    --primary-dark: 20 80% 40%;
+
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 5% 45%;
+
+    --accent: 20 85% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 90%;
+    --input: 220 10% 95%;
+    --ring: 20 90% 50%;
+
+    /* Container-specific colors */
+    --container-metal: 220 8% 65%;
+    --container-rust: 7 83% 55%;
+    --success: 120 60% 50%;
+    --warning: 45 90% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--background)), hsl(220 10% 96%));
+    --gradient-orange: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-metallic: linear-gradient(145deg, hsl(var(--container-metal)), hsl(220 8% 55%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.2);
+    --shadow-container: 0 20px 60px -20px hsl(220 15% 25% / 0.15);
+    --shadow-industrial: 0 10px 30px -5px hsl(220 10% 25% / 0.1);
+
+    /* Typography */
+    --font-heading: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Spacing & Layout */
+    --section-padding: 5rem;
+    --container-max: 1400px;
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Core Brand Colors - Orange Theme (Dark Mode) */  
+    --background: 220 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 15% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 20 90% 50%;
+    --primary-foreground: 220 15% 8%;
+    --primary-glow: 20 100% 60%;
+    --primary-dark: 20 80% 40%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 10% 20%;
+    --muted-foreground: 220 5% 60%;
+
+    --accent: 20 85% 45%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 220 10% 25%;
+    --input: 220 15% 15%;
+    --ring: 20 90% 50%;
+
+    /* Container-specific colors (Dark Mode) */
+    --container-metal: 220 8% 35%;
+    --container-rust: 7 83% 45%;
+
+    /* Gradients (Dark Mode) */
+    --gradient-hero: linear-gradient(180deg, hsl(var(--background)), hsl(220 15% 12%));
+    --gradient-metallic: linear-gradient(145deg, hsl(var(--container-metal)), hsl(220 8% 45%));
+
+    /* Shadows (Dark Mode) */
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+    --shadow-container: 0 20px 60px -20px hsl(220 15% 5% / 0.8);
+    --shadow-industrial: 0 10px 30px -5px hsl(220 10% 10% / 0.6);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Custom animations and utility classes */
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-container-slide {
+    animation: containerSlide 3s ease-out;
+  }
+  
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out;
+  }
+  
+  .gradient-orange {
+    background: var(--gradient-orange);
+  }
+  
+  .gradient-metallic {
+    background: var(--gradient-metallic);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-container {
+    box-shadow: var(--shadow-container);
+  }
+  
+  .text-gradient-orange {
+    background: var(--gradient-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+  .hero-container {
+    position: relative;
+    background: var(--gradient-hero);
+    overflow: hidden;
+  }
+  
+  .container-model {
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .service-card {
+    @apply bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-6;
+    @apply transition-all duration-300 hover:shadow-container hover:border-primary/30;
+    @apply hover:transform hover:scale-105;
+  }
+  
+  .industrial-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes containerSlide {
+  0% { transform: translateX(-100%) rotateY(-15deg); opacity: 0; }
+  100% { transform: translateX(0) rotateY(0deg); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-[var(--font-body)];
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-[var(--font-heading)];
+  }
+}
